@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>PC DOKTOR</title>
+<meta name="claude:search" content="PC DOKTOR, bilgisayar arızalarını Türkçe anlatan çözüm sitesidir. Kullanıcı sorununu yazar, adım adım çözüm alır, çözüldü mü diye işaretler. Koyu lacivert, elektrik mavisi ve turkuaz renklidir. Dil seçimi, kayıt ve geçmiş sohbetler vardır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--navy:#0a1a3f;--blue:#1e6bff;--tq:#1de9d6;--white:#fff;--gray:#9aa7c2;--black:#050810;--card:rgba(255,255,255,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--white);background:radial-gradient(circle at 20% 0,#12306e 0,var(--navy) 40%,var(--black) 100%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(var(--blue) 1px,transparent 1px),linear-gradient(90deg,var(--blue) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 70%)}
+header{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:2px}
+.brand img{width:48px;height:45px;border-radius:12px;box-shadow:0 0 18px rgba(30,107,255,.6)}
+.brand b{color:var(--tq)}
+.left{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid rgba(29,233,214,.4);background:var(--card);color:var(--white);padding:9px 16px;border-radius:12px;transition:.2s}
+button:hover{background:rgba(30,107,255,.35);box-shadow:0 0 14px rgba(29,233,214,.4)}
+.pri{background:linear-gradient(135deg,var(--blue),var(--tq));border:0;color:var(--black);font-weight:700}
+main{position:relative;max-width:760px;margin:0 auto;padding:20px 18px 60px;text-align:center}
+h1{font-size:clamp(26px,6vw,40px);margin:20px 0 6px}h1 span{color:var(--tq)}
+.sub{color:var(--gray);margin:0 0 22px}
+.search{display:flex;gap:8px;background:var(--card);border:1px solid var(--blue);border-radius:16px;padding:8px;box-shadow:0 0 24px rgba(30,107,255,.35)}
+input{font:inherit;color:var(--white);background:rgba(5,8,16,.6);border:1px solid #2a3a6a;border-radius:10px;padding:11px 12px;width:100%;outline:0}
+input:focus{border-color:var(--tq)}
+.search input{border:0;background:transparent}
+#res{margin-top:26px;text-align:left}
+.box{background:var(--card);border:1px solid rgba(30,107,255,.5);border-radius:16px;padding:18px 20px}
+.box h2{margin:0 0 4px;color:var(--tq);font-size:22px}.box h3{margin:0 0 10px;color:var(--gray);font-weight:500;font-size:15px}
+ol{padding-left:22px;line-height:1.7;margin:0}li{margin-bottom:6px}
+.ask{text-align:center;margin-top:22px}
+.ask h2{color:#ff3b3b;margin:0 0 12px;text-shadow:0 0 12px rgba(255,59,59,.5)}
+.ask button{min-width:110px;margin:0 6px;font-weight:700}
+.ask .y:hover{background:var(--tq);color:var(--black)}.ask .n:hover{background:#ff3b3b}
+.ov{position:fixed;inset:0;background:rgba(5,8,16,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.modal{background:linear-gradient(160deg,#10285c,var(--navy));border:1px solid var(--tq);border-radius:18px;padding:22px;width:100%;max-width:440px;max-height:85vh;overflow:auto;text-align:left;box-shadow:0 0 40px rgba(30,107,255,.5)}
+.modal h2{margin:0 0 12px;color:var(--tq)}
+.modal p,.modal li{color:#dfe6f7;line-height:1.5}
+.x{float:right;padding:2px 10px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;max-height:46vh;overflow:auto}
+.langs button{padding:8px;font-size:14px;text-align:left}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}.tabs .on{background:var(--blue)}
+.modal input{margin-bottom:10px}.err{color:#ff6b6b;font-size:14px;min-height:18px}
+.hist{border-bottom:1px solid #2a3a6a;padding:8px 0}.hist small{color:var(--gray)}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:60}
+.win{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:55;pointer-events:none}
+.win.on{display:flex}.win div{background:linear-gradient(135deg,var(--blue),var(--tq));color:var(--black);font-size:clamp(20px,5vw,30px);font-weight:800;padding:26px 30px;border-radius:20px;text-align:center;margin:16px;animation:pop .5s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.bye{text-align:center;padding:60px 20px}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}#gte{position:absolute;left:-9999px;top:0}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,8,16,.7);border-bottom:1px solid rgba(30,107,255,.35);align-items:center}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}.badges span{font-size:13px;color:var(--tq);border:1px solid rgba(29,233,214,.35);background:rgba(29,233,214,.08);padding:5px 12px;border-radius:99px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}.chips button{font-size:14px;padding:7px 14px;border-radius:99px}
+.sug{position:relative}.sug div{position:absolute;left:0;right:0;top:4px;background:#0d2250;border:1px solid var(--blue);border-radius:12px;overflow:hidden;z-index:10;text-align:left}.sug button{display:block;width:100%;border:0;border-radius:0;text-align:left;background:transparent}
+.steps{list-style:none;padding:0;counter-reset:s}.steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(5,8,16,.45);border:1px solid #243a74;border-radius:12px;padding:12px 14px;cursor:pointer;margin-bottom:8px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--tq));color:var(--black);font-weight:800;display:grid;place-items:center}
+.steps li.done{opacity:.55;text-decoration:line-through}.steps li.done::before{content:"✓"}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.meta span{font-size:12px;color:var(--gray);border:1px solid #2a3a6a;border-radius:99px;padding:3px 10px}
+.prog{height:6px;border-radius:9px;background:#1a2a55;margin:0 0 14px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--tq));transition:.3s}
+footer{position:relative;text-align:center;color:var(--gray);font-size:12.5px;padding:24px 18px 36px;border-top:1px solid #1a2a55;max-width:760px;margin:0 auto}
+button:focus-visible,input:focus-visible{outline:2px solid var(--tq);outline-offset:2px}
+button,input,.search,.box,.modal,.steps li,.sug div,.langs button,.ask button,.win div{border-radius:6px}
+.badges span,.chips button,.meta span{border-radius:4px}
+.badges span{background:transparent;color:var(--gray);border-color:#2a3a6a;text-transform:uppercase;letter-spacing:.8px;font-size:11.5px}
+.chips button{background:transparent;border-color:#2a3a6a;color:#cfd8ee}.chips button:hover{border-color:var(--tq)}
+button:hover{box-shadow:none}
+.search{box-shadow:none;border-color:#2a4a9a;background:rgba(10,26,63,.7)}
+.box{background:rgba(10,26,63,.55);border-color:#243a74}
+.steps li{background:rgba(5,8,16,.5)}.steps li::before{border-radius:4px;background:var(--blue);color:#fff;width:26px;height:26px;font-size:14px}
+.meta span{background:rgba(30,107,255,.12);border-color:#2a4a9a;color:#b9c6e6}
+.prog,.prog i{border-radius:2px}
+.brand img{border-radius:8px;box-shadow:none}
+.ask h2{text-shadow:none;font-size:20px}
+.pri{background:var(--blue);color:#fff}
+h1{font-weight:700;letter-spacing:-.5px}
+.modal{box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.flt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.flt button{font-size:13px;padding:6px 12px;background:transparent;border-color:#2a3a6a;color:var(--gray)}.flt button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.search{position:relative}#fb{display:flex;align-items:center;padding:9px 11px;background:transparent}#fb.act{border-color:var(--tq);color:var(--tq)}
+.fp{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:15;background:#0d2250;border:1px solid var(--blue);border-radius:6px;padding:14px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fp b{font-size:13px;color:var(--gray);text-transform:uppercase;letter-spacing:.8px}.fp .flt{justify-content:flex-start;margin:8px 0 14px}
+.fp label{display:flex;align-items:center;color:#dfe6f7;font-size:14px;cursor:pointer}.search .fp input{width:auto;margin:0 8px 0 0;accent-color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+ <div class="left">
+  <div class="brand"><img src="data:image/jpeg;base64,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" alt="PC DOKTOR logosu"><span class="notranslate" translate="no">PC <b>DOKTOR</b></span></div>
+  <div class="row"><button id="bHelp" data-i="help">Yardım Al</button><button id="bLang" data-i="lang">Çeviri</button><button id="bHist" data-i="hist">Geçmiş Sohbetler</button></div>
+ </div>
+ <div class="row" style="align-self:flex-start"><button id="bExit" data-i="exit">Sohbetten Çık</button></div>
+</header>
+<main id="app">
+ <h1><span data-i="t1">Bilgisayarın mı bozuldu?</span></h1>
+ <p class="sub" data-i="t2">Sorununu yaz, PC Doktor adım adım çözsün.</p>
+ <div class="badges"><span>Ücretsiz</span><span>Adım adım çözüm</span><span>Dünya dillerinde</span></div>
+ <div class="search"><button id="fb" title="Filtre" aria-label="Filtre"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></button><div class="fp" id="fp" hidden><b>Kategori</b><div class="flt" id="flt"></div><label><input type="checkbox" id="pf" checked>Küfür ve hakaret filtresi</label></div><input id="q" data-p="ph" placeholder="Sorunu yaz (örn: bilgisayar açılmıyor)"><button class="pri" id="go" data-i="search">Ara</button></div>
+ <div class="sug"><div id="sg" hidden></div></div>
+ <div class="chips" id="chips"></div>
+ <div id="res"></div>
+</main>
+<footer>© PC DOKTOR · Bilgiler genel yönlendirme amaçlıdır. İşlem öncesi dosyalarını yedekle; donanım arızalarında yetkili servise başvur.</footer>
+
+<div class="ov" id="mHelp"><div class="modal"><button class="x" data-close>✕</button><h2>Yardım Al</h2><p>Siteyi tanıyalım:</p><ol>
+<li><b>PC DOKTOR:</b> bilgisayar sorunlarına Türkçe çözüm anlatan bir yardım sitesidir.</li>
+<li><b>Çeviri:</b> Dil listesini açar. Arama kutusuna dil adını yaz, seç, site o dile çevrilsin.</li>
+<li><b>Arama çubuğu:</b> Ortadaki kutuya sorununu yaz ve Ara tuşuna bas.</li>
+<li><b>Ne yapabilirsin?:</b> Sorunun çözümü adım adım burada görünür.</li>
+<li><b>Sorun Çözüldü mü?:</b> Evet dersen kutlarız, Hayır dersen yeni çözümler sunarız.</li>
+<li><b>Sohbetten Çık:</b> Bilgileri kaydetmek istersen kayıt olur veya giriş yaparsın.</li>
+<li><b>Geçmiş Sohbetler:</b> Giriş yapınca görünür, eski aramalarına bakarsın.</li></ol></div></div>
+
+<div class="ov" id="mLang"><div class="modal"><button class="x" data-close>✕</button><h2>Çeviri</h2><input id="lq" placeholder="Dil ara… (örn: Almanca, English)"><div class="langs" id="ll"></div><p style="font-size:13px;color:var(--gray)" id="ln"></p></div></div>
+
+<div class="ov" id="mSave"><div class="modal" style="text-align:center"><h2>Bu bilgiler kaydedilsin mi?</h2><div class="ask" style="margin-top:8px"><button class="y pri" id="sY">Evet</button><button class="n" id="sN">Hayır</button></div></div></div>
+
+<div class="ov" id="mAuth"><div class="modal"><button class="x" data-close>✕</button><div class="tabs"><button id="tL" class="on">Giriş Yap</button><button id="tR">Kayıt Ol</button></div>
+<input id="em" type="email" placeholder="E-posta" autocomplete="email"><input id="pw" type="password" placeholder="Şifre" autocomplete="current-password"><input id="pw2" type="password" placeholder="Tekrar Şifre" style="display:none">
+<div class="err" id="er"></div><button class="pri" id="aOk" style="width:100%">Giriş Yap</button></div></div>
+
+<div class="ov" id="mHist"><div class="modal"><button class="x" data-close>✕</button><h2>Geçmiş Sohbetler</h2><div id="hl"></div></div></div>
+
+<div id="gte"></div>
+<div class="win" id="win"><div>Tebrikler! PC Doktor sorununuzu çözdü.</div></div>
+<canvas id="cv"></canvas>
+
+<script>
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Bilgi tabanı: set1#set2 ; adımlar | ile ayrılır */
+const KB=[
+{k:['açılmıyor','açılmadı','başlamıyor','güç','çalışmıyor','kapalı'],t:'Bilgisayar açılmıyor',s:'Fişi, prizi ve uzatma kablosunu kontrol et; başka prize tak.|Dizüstüyse şarjı çıkarıp güç düğmesine 30 saniye basılı tut, şarjı takıp aç.|Masaüstüyse güç kaynağının arkasındaki anahtarın açık olduğundan emin ol.|Fazla USB aygıtlarını çıkar.#RAM çubuğunu çıkarıp temizleyip tekrar tak.|Ekran kablosunun (HDMI/VGA) yerinde olduğunu kontrol et.|Bip sesi varsa sayısını not et, anakart el kitabında anlamına bak.'},
+{k:['yavaş','kasıyor','ağır','hızlandır'],t:'Bilgisayar yavaş',s:'Yeniden başlat ve Görev Yöneticisi\'nde (Ctrl+Shift+Esc) en çok kaynak kullanan programı kapat.|Başlangıç sekmesinden gereksiz programları devre dışı bırak.|Disk Temizleme ile geçici dosyaları sil.|Windows ve sürücüleri güncelle.#Virüs taraması yap.|HDD kullanıyorsan SSD\'ye geçmeyi düşün.|RAM 8 GB\'ın altındaysa artırmayı düşün.'},
+{k:['mavi ekran','bsod','kritik hata'],t:'Mavi ekran hatası',s:'Ekrandaki hata kodunu not et ve yeniden başlat.|Son yüklediğin program veya sürücüyü kaldır.|Windows güncellemelerini ve ekran kartı sürücüsünü güncelle.|CMD\'yi yönetici aç: sfc /scannow yaz.#RAM testi için Windows Bellek Tanılama\'yı çalıştır.|Güvenli modda aç ve Sistem Geri Yükleme yap.|Aşırı ısınmayı kontrol et.'},
+{k:['internet','wifi','wi-fi','bağlanmıyor','ağ','modem'],t:'İnternet bağlantı sorunu',s:'Modemi 30 saniye kapatıp aç.|Bilgisayarda uçak modunun kapalı olduğunu kontrol et.|Başka cihazlarda internet var mı bak; yoksa sorun operatördedir.|Wi-Fi\'yi kapat aç.#CMD\'de sırayla çalıştır: ipconfig /release, ipconfig /renew, ipconfig /flushdns.|Ağ bağdaştırıcısı sürücüsünü güncelle.|Ağ Sıfırlama (Ayarlar > Ağ) yap.'},
+{k:['ses','hoparlör','kulaklık','mikrofon'],t:'Ses sorunu',s:'Ses seviyesi ve sessiz modunu kontrol et.|Doğru çıkış aygıtını (hoparlör/kulaklık) seç.|Kabloyu çıkarıp tak.|Ses sorun gidericisini çalıştır.#Ses sürücüsünü güncelle veya kaldırıp yeniden başlat.|Aygıt Yöneticisi\'nde ses aygıtının etkin olduğunu kontrol et.'},
+{k:['ısınıyor','ısı','fan','sıcak','gürültü'],t:'Aşırı ısınma',s:'Havalandırma deliklerini kapatma, düz sert zemine koy.|Fan ve ızgaralardaki tozu hava ile temizle.|Ağır arka plan programlarını kapat.|Güç planını Dengeli yap.#İşlemci macununu yenilemeyi düşün.|Dizüstüyse soğutucu altlık kullan.|Fan dönmüyorsa değiştir.'},
+{k:['görüntü','ekran gelmiyor','siyah ekran','ekran yok','monitör'],t:'Ekranda görüntü yok',s:'Monitörün gücünü ve kablosunu kontrol et.|Doğru giriş kaynağını seç (HDMI/DP).|Win+Ctrl+Shift+B ile ekran sürücüsünü yenile.|Başka monitör veya kabloyla dene.#Ekran kartını çıkarıp tak.|Ekran kartı sürücüsünü güvenli modda kaldırıp yeniden yükle.'},
+{k:['donuyor','takılıyor','kilitleniyor','yanıt vermiyor'],t:'Bilgisayar donuyor',s:'Ctrl+Shift+Esc ile donan programı sonlandır.|Diskte en az %15 boş yer bırak.|Sürücüleri ve Windows\'u güncelle.|Sıcaklığı kontrol et.#CMD\'de chkdsk /f çalıştır.|Disk sağlığını (CrystalDiskInfo) kontrol et.|Önemli dosyaları yedekle.'},
+{k:['virüs','zararlı','reklam','casus','hacklendi'],t:'Virüs / zararlı yazılım',s:'İnterneti kes ve Windows Güvenlik ile tam tarama yap.|Tanımadığın programları Denetim Masası\'ndan kaldır.|Tarayıcı eklentilerini temizle.|Şifrelerini başka bir cihazdan değiştir.#Çevrimdışı Microsoft Defender taraması yap.|Önemli dosyaları yedekleyip Windows\'u sıfırla.'},
+{k:['yazıcı','printer','çıktı'],t:'Yazıcı sorunu',s:'Yazıcının açık ve kağıt/mürekkebinin yeterli olduğunu kontrol et.|Yazıcıyı ve bilgisayarı yeniden başlat.|Yazdırma sırasını temizle.|Yazıcıyı varsayılan olarak seç.#Yazıcı sürücüsünü üreticinin sitesinden yeniden yükle.|USB veya ağ bağlantısını kontrol et.'},
+{k:['klavye','mouse','fare','usb'],t:'Klavye / fare / USB sorunu',s:'Başka USB portunu dene.|Pilini veya kablosunu kontrol et.|Aygıtı başka bilgisayarda dene.|Yeniden başlat.#Aygıt Yöneticisi\'nde USB denetleyicilerini kaldırıp yeniden başlat.|Güç yönetimi ayarında USB\'nin kapatılmasına izin verme.'},
+{k:['disk','depolama','yer yok','dolu','alan'],t:'Disk dolu',s:'Ayarlar > Depolama\'dan Depolama Algılayıcısı\'nı aç.|Geri dönüşüm kutusunu ve İndirilenler\'i boşalt.|Kullanmadığın programları kaldır.#Büyük dosyaları harici diske veya buluta taşı.|WinDirStat ile en büyük klasörleri bul.'}
+];
+const GEN='Bilgisayarı tamamen kapatıp 30 saniye bekleyerek yeniden başlat.|Windows güncellemelerini ve sürücüleri kontrol et.|Hata mesajı varsa aynen yazıp tekrar ara.|Son yaptığın değişikliği geri al.#Windows Güvenlik ile tam virüs taraması yap.|CMD\'yi yönetici aç: sfc /scannow ve DISM /Online /Cleanup-Image /RestoreHealth çalıştır.|Sistem Geri Yükleme ile sorun öncesi bir tarihe dön.#Önemli dosyalarını yedekle.|Windows\'u "Bu bilgisayarı sıfırla" ile yenile.|Sorun sürerse yetkili bir teknik servise git, donanım arızası olabilir.';
+const norm=s=>s.toLocaleLowerCase('tr');
+let cur=null,sess=[];
+const CAT={'Bilgisayar açılmıyor':'Donanım','Bilgisayar yavaş':'Yazılım','Mavi ekran hatası':'Yazılım','İnternet bağlantı sorunu':'Ağ','Ses sorunu':'Çevre Birimleri','Aşırı ısınma':'Donanım','Ekranda görüntü yok':'Donanım','Bilgisayar donuyor':'Yazılım','Virüs / zararlı yazılım':'Güvenlik','Yazıcı sorunu':'Çevre Birimleri','Klavye / fare / USB sorunu':'Çevre Birimleri','Disk dolu':'Yazılım'};let cat='';
+function find(q){q=norm(q);let b=null,bs=0;KB.filter(e=>!cat||CAT[e.t]===cat).forEach(e=>{let sc=e.k.filter(k=>q.includes(k)).length;if(sc>bs){bs=sc;b=e}});return b}
+function render(){
+ const sets=cur.sets,i=cur.i;
+ $('#res').innerHTML=`<div class="box"><h2>${esc(cur.title)}</h2><h3 data-i="what">Ne yapabilirsin?</h3><div class="meta"><span>Süre: ${i===0?'~5 dk':i===1?'~15 dk':'~30 dk+'}</span><span>${i===0?'Kolay':i===1?'Orta':'Gelişmiş'}</span><span>Çözüm ${i+1}/${sets.length}</span></div><div class="prog"><i></i></div><ol class="steps">${sets[i].map(x=>`<li>${esc(x)}</li>`).join('')}</ol><small style="color:var(--gray)">Yaptığın adıma dokun, işaretlensin.</small></div>
+ <div class="ask"><h2 data-i="solved">Sorun Çözüldü mü?</h2><button class="y" id="yes">Evet</button><button class="n" id="no">Hayır</button></div>`;
+ applyLang();
+ const L=document.querySelectorAll('.steps li'),P=$('.prog i');L.forEach(li=>li.onclick=()=>{li.classList.toggle('done');P.style.width=document.querySelectorAll('.steps li.done').length/L.length*100+'%'});
+ $('#yes').onclick=()=>{cur.ok=true;confetti();$('#win').classList.add('on');setTimeout(()=>$('#win').classList.remove('on'),3500)};
+ $('#no').onclick=()=>{
+  if(cur.i<cur.sets.length-1){cur.i++;render()}
+  else if(!cur.gen){const t=cur.title;cur.sets=GEN.split('#').map(s=>s.split('|'));cur.i=0;cur.gen=1;cur.title=t+' - Yeni çözümler';render()}
+  else{$('#res').insertAdjacentHTML('beforeend','<p class="box" style="margin-top:14px">Tüm çözümleri denedik. Lütfen yetkili bir teknik servise başvur.</p>');$('#no').disabled=true}
+ };
+}
+const cl=s=>s.replace(/(.)\1+/g,'$1');
+const BW=['orospu','siktir','yarrak','amcik','ibne','pezevenk','gavat','kahpe','gotveren','sikik','fuck','shit','bitch','salak','aptal','gerizekali','embesil','ahmak','dangalak','budala','hiyar','beyinsiz','enayi','gerzek','moron','idiot','stupid'].map(cl),BT=['aq','amk','oc'].map(cl);
+function bad(q){let s=q.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/@/g,'a').replace(/\$/g,'s').replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s');s=cl(s.replace(/[^a-z ]/g,''));const j=s.replace(/ /g,'');return BW.some(w=>j.includes(w))||s.split(' ').some(t=>BT.includes(t))}
+function search(){
+ const q=$('#q').value.trim();if(!q)return;$('#sg').hidden=true;
+ if($('#pf').checked&&bad(q)){cur=null;$('#res').innerHTML='<div class="box" style="border-color:#ff3b3b"><h2 style="color:#ff6b6b">Uygunsuz ifade</h2><p style="margin:0;line-height:1.6">Arama kutusunda uygunsuz kelimeler tespit edildi. Lütfen sorununu saygılı bir dille yazıp tekrar dene.</p></div>';return}
+ const e=find(q);
+ cur={q,title:e?e.t:'Sorun: '+q,sets:(e?e.s:GEN).split('#').map(s=>s.split('|')),i:0,gen:!e,ok:false,time:Date.now()};
+ sess.push(cur);render();$('#res').scrollIntoView({behavior:'smooth'});
+}
+$('#go').onclick=search;$('#q').onkeydown=e=>{if(e.key==='Enter')search()};
+
+/* Modallar */
+const show=id=>$(id).classList.add('on'),hide=id=>$(id).classList.remove('on');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('on'));
+$('#bHelp').onclick=()=>show('#mHelp');
+
+/* Diller: yerleşik arayüz çevirisi + diğerleri Google Çeviri */
+const UI={
+tr:{help:'Yardım Al',lang:'🌐 Çeviri',hist:'Geçmiş Sohbetler',exit:'Sohbetten Çık',t1:'Bilgisayarın mı bozuldu?',t2:'Sorununu yaz, PC Doktor adım adım çözsün.',search:'Ara',ph:'Sorunu yaz (örn: bilgisayar açılmıyor)',what:'Ne yapabilirsin?',solved:'Sorun Çözüldü mü?'},
+en:{help:'Get Help',lang:'🌐 Translate',hist:'Chat History',exit:'Leave Chat',t1:'Is your computer broken?',t2:'Describe the problem and PC Doktor will fix it step by step.',search:'Search',ph:'Describe the problem (e.g. computer won\'t turn on)',what:'What can you do?',solved:'Is the problem solved?'},
+de:{help:'Hilfe',lang:'🌐 Übersetzen',hist:'Chatverlauf',exit:'Chat verlassen',t1:'Computer kaputt?',t2:'Beschreibe das Problem, PC Doktor löst es Schritt für Schritt.',search:'Suchen',ph:'Problem beschreiben',what:'Was kannst du tun?',solved:'Problem gelöst?'},
+fr:{help:'Aide',lang:'🌐 Traduire',hist:'Historique',exit:'Quitter',t1:'Votre ordinateur est en panne ?',t2:'Décrivez le problème, PC Doktor vous guide pas à pas.',search:'Chercher',ph:'Décrivez le problème',what:'Que pouvez-vous faire ?',solved:'Problème résolu ?'},
+es:{help:'Ayuda',lang:'🌐 Traducir',hist:'Historial',exit:'Salir',t1:'¿Tu ordenador está roto?',t2:'Describe el problema y PC Doktor lo resuelve paso a paso.',search:'Buscar',ph:'Describe el problema',what:'¿Qué puedes hacer?',solved:'¿Problema resuelto?'},
+ru:{help:'Помощь',lang:'🌐 Перевод',hist:'История чатов',exit:'Выйти',t1:'Компьютер сломался?',t2:'Опишите проблему, PC Doktor решит её по шагам.',search:'Найти',ph:'Опишите проблему',what:'Что можно сделать?',solved:'Проблема решена?'},
+ar:{help:'مساعدة',lang:'🌐 ترجمة',hist:'سجل المحادثات',exit:'مغادرة',t1:'هل جهازك معطل؟',t2:'صف المشكلة وسيحلها PC Doktor خطوة بخطوة.',search:'بحث',ph:'صف المشكلة',what:'ماذا يمكنك أن تفعل؟',solved:'هل تم حل المشكلة؟'}};
+const LANGS='af:Afrikaans,sq:Arnavutça (Albanian),am:Amharca,ar:Arapça (العربية),hy:Ermenice,az:Azerice,eu:Baskça,be:Belarusça,bn:Bengalce,bs:Boşnakça,bg:Bulgarca,my:Birmanca,ca:Katalanca,ceb:Cebuano,zh-CN:Çince Basit (中文),zh-TW:Çince Geleneksel,co:Korsikaca,hr:Hırvatça,cs:Çekçe,da:Danca,nl:Felemenkçe,en:İngilizce (English),eo:Esperanto,et:Estonca,fi:Fince,fr:Fransızca (Français),fy:Frizce,gl:Galiçyaca,ka:Gürcüce,de:Almanca (Deutsch),el:Yunanca,gu:Gucaratça,ht:Haiti Kreolü,ha:Hausa,haw:Hawaii dili,he:İbranice,hi:Hintçe,hmn:Hmong,hu:Macarca,is:İzlandaca,ig:Igbo,id:Endonezce,ga:İrlandaca,it:İtalyanca,ja:Japonca (日本語),jv:Cava dili,kn:Kannada,kk:Kazakça,km:Khmer,rw:Kinyarwanda,ko:Korece (한국어),ku:Kürtçe,ky:Kırgızca,lo:Lao,la:Latince,lv:Letonca,lt:Litvanca,lb:Lüksemburgca,mk:Makedonca,mg:Malgaşça,ms:Malayca,ml:Malayalam,mt:Maltaca,mi:Maori,mr:Marathi,mn:Moğolca,ne:Nepalce,no:Norveççe,ny:Nyanja,or:Odia,ps:Peştuca,fa:Farsça,pl:Lehçe,pt:Portekizce,pa:Pencapça,ro:Romence,ru:Rusça (Русский),sm:Samoaca,gd:İskoç Galcesi,sr:Sırpça,st:Sesotho,sn:Shona,sd:Sindhi,si:Seylanca,sk:Slovakça,sl:Slovence,so:Somalice,es:İspanyolca (Español),su:Sunda dili,sw:Svahili,sv:İsveççe,tl:Filipince,tg:Tacikçe,ta:Tamilce,tt:Tatarca,te:Teluguca,th:Tayca,tr:Türkçe,tk:Türkmence,uk:Ukraynaca,ur:Urduca,ug:Uygurca,uz:Özbekçe,vi:Vietnamca,cy:Galce,xh:Xhosa,yi:Yidiş,yo:Yoruba,zu:Zuluca'.split(',').map(x=>{const i=x.indexOf(':');return[x.slice(0,i),x.slice(i+1)]});
+let lang='tr';
+function applyLang(){const d=UI[lang]||UI.tr;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.textContent=d[e.dataset.i].replace('🌐 ','')});document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=d[e.dataset.p])}
+function drawLangs(){const f=norm($('#lq').value.trim());$('#ll').innerHTML=LANGS.filter(l=>norm(l[1]).includes(f)||l[0].toLowerCase().includes(f)).map(l=>`<button data-c="${l[0]}">${esc(l[1])}</button>`).join('')||'<p>Dil bulunamadı.</p>'}
+$('#bLang').onclick=()=>{$('#lq').value='';drawLangs();$('#ln').textContent='';show('#mLang')};
+$('#lq').oninput=drawLangs;
+let gtLoaded=0;
+function gt(c,cb){
+ const code=c==='he'?'iw':c;
+ const set=()=>{const s=document.querySelector('.goog-te-combo');if(!s)return false;s.value=code;s.dispatchEvent(new Event('change'));return true};
+ if(set())return cb(true);
+ if(!gtLoaded){gtLoaded=1;window.gtInit=()=>{new google.translate.TranslateElement({pageLanguage:'tr',autoDisplay:false},'gte')};const sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.head.appendChild(sc)}
+ let n=0;const iv=setInterval(()=>{if(set()){clearInterval(iv);cb(true)}else if(++n>25){clearInterval(iv);cb(false)}},300)
+}
+$('#ll').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+ if(c==='tr'){lang='tr';applyLang();hide('#mLang');if(gtLoaded){document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';location.reload()}return}
+ $('#ln').textContent='Çevriliyor…';
+ gt(c,ok=>{if(ok)hide('#mLang');else if(UI[c]){lang=c;applyLang();hide('#mLang')}else $('#ln').textContent='Bu dil için tam çeviri, siteyi kendi bilgisayarında veya GitHub Pages gibi bir yerde açınca çalışır. claude.ai önizlemesi Google Çeviri bileşenini engelliyor.'})};
+
+/* Hesap */
+let mode='L';
+const hash=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(s)}};
+function setMode(m){mode=m;$('#tL').classList.toggle('on',m==='L');$('#tR').classList.toggle('on',m==='R');$('#pw2').style.display=m==='R'?'block':'none';$('#aOk').textContent=m==='L'?'Giriş Yap':'Kayıt Ol';$('#er').textContent=''}
+$('#tL').onclick=()=>setMode('L');$('#tR').onclick=()=>setMode('R');
+$('#aOk').onclick=async()=>{
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,er=$('#er');
+ if(!/^\S+@\S+\.\S+$/.test(em))return er.textContent='Geçerli bir e-posta yaz.';
+ if(pw.length<6)return er.textContent='Şifre en az 6 karakter olmalı.';
+ const users=ls.get('pcd_users',{}),h=await hash(pw);
+ if(mode==='R'){
+  if($('#pw2').value!==pw)return er.textContent='Şifreler aynı değil.';
+  if(users[em])return er.textContent='Bu e-posta zaten kayıtlı.';
+  users[em]=h;ls.set('pcd_users',users);
+ }else if(users[em]!==h)return er.textContent='E-posta veya şifre hatalı.';
+ ls.set('pcd_user',em);hide('#mAuth');loggedIn(em);saveSess();if(openHist){openHist=false;setTimeout(()=>$('#bHist').click(),0)}
+ if(pending){pending=false;bye('Bilgilerin kaydedildi. Görüşmek üzere!')}
+};
+let pending=false;
+function loggedIn(em){$('#bHist').style.display='';$('#bHist').title=em}
+function saveSess(){const u=ls.get('pcd_user');if(!u)return;const all=ls.get('pcd_hist_'+u,[]);sess.filter(s=>!s.saved).forEach(s=>{s.saved=1;all.push({q:s.q,t:s.title,ok:s.ok,time:s.time})});ls.set('pcd_hist_'+u,all)}
+let openHist=false;
+$('#bHist').onclick=()=>{if(!ls.get('pcd_user')){openHist=true;pending=false;setMode('L');show('#mAuth');return}saveSess();const all=ls.get('pcd_hist_'+ls.get('pcd_user'),[]).slice().reverse();
+ $('#hl').innerHTML=all.length?all.map(h=>`<div class="hist" data-q="${esc(h.q)}" style="cursor:pointer"><b>${esc(h.q)}</b><br><small>${esc(h.t)} · ${h.ok?'Çözüldü':'Çözülmedi'} · ${new Date(h.time).toLocaleString('tr-TR')}</small></div>`).join(''):'<p>Henüz geçmiş sohbet yok.</p>';show('#mHist')};
+
+/* Çıkış */
+function bye(msg){document.querySelector('header').style.display='none';$('#app').innerHTML=`<div class="bye"><h1>${esc(msg)}</h1><button class="pri" onclick="location.reload()">Yeniden Başla</button></div>`}
+$('#bExit').onclick=()=>{
+ if(ls.get('pcd_user')){saveSess();bye('Sohbet kaydedildi. Görüşmek üzere!')}
+ else if(sess.length)show('#mSave');else bye('Görüşmek üzere!')};
+$('#sN').onclick=()=>{hide('#mSave');bye('Görüşmek üzere!')};
+$('#sY').onclick=()=>{hide('#mSave');pending=true;setMode('L');show('#mAuth')};
+
+/* Konfeti */
+function confetti(){const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const col=['#1e6bff','#1de9d6','#ffffff','#9aa7c2','#ff3b3b','#12306e'];
+ const p=Array.from({length:220},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*6,vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*6,c:col[Math.random()*col.length|0]}));
+ const t0=performance.now();(function f(t){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.a+=.1;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.r,-q.r/2,q.r*2,q.r);x.restore()});
+  if(t-t0<4000)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0)}
+
+const CATS=['Tümü','Donanım','Yazılım','Ağ','Güvenlik','Çevre Birimleri'];
+function drawChips(){$('#flt').innerHTML=CATS.map(c=>`<button class="${(c==='Tümü'?'':c)===cat?'on':''}">${c}</button>`).join('');$('#chips').innerHTML=KB.filter(e=>!cat||CAT[e.t]===cat).slice(0,cat?99:8).map(e=>`<button>${esc(e.t)}</button>`).join('')}
+$('#flt').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;cat=b.textContent==='Tümü'?'':b.textContent;drawChips();act();$('#q').dispatchEvent(new Event('input'))};
+$('#hl').onclick=e=>{const d=e.target.closest('.hist');if(d){$('#q').value=d.dataset.q;hide('#mHist');search()}};
+function act(){$('#fb').classList.toggle('act',!!cat||!$('#pf').checked)}
+$('#fb').onclick=e=>{e.stopPropagation();$('#fp').hidden=!$('#fp').hidden};
+$('#pf').onchange=act;
+document.addEventListener('click',e=>{if(!e.target.closest('#fp'))$('#fp').hidden=true});
+drawChips();
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;search()}};
+$('#q').addEventListener('input',()=>{const v=norm($('#q').value.trim()),g=$('#sg');const m=v.length<2?[]:KB.filter(e=>(!cat||CAT[e.t]===cat)&&(norm(e.t).includes(v)||e.k.some(k=>k.includes(v)))).slice(0,4);g.hidden=!m.length;g.innerHTML=m.map(e=>`<button>${esc(e.t)}</button>`).join('')});
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;search()}};
+document.addEventListener('click',e=>{if(!e.target.closest('.sug,#q'))$('#sg').hidden=true});
+const u=ls.get('pcd_user');if(u)loggedIn(u);
+</script>
+</body>
+</html>
